@@ -1,5 +1,6 @@
 const bcrypt=require('bcrypt')
 const User=require('../model/userModel');
+const jwt=require('jsonwebtoken');
 
 
 // const registerUser=async (req,res)=>{
@@ -55,6 +56,10 @@ const userLogin= async (req,res)=>{
             return res.json({message:"Invalid email or password"})
         }
 
+        const token =await jwt.sign({_id: user._id},"Sachin@786");
+
+        res.cookie('token',token);
+
         res.json({message:"Successful",
             name:user.name,
             email:user.email
@@ -65,4 +70,21 @@ const userLogin= async (req,res)=>{
     }
 }
 
-module.exports={registerUser,userLogin};
+const userProfile= async (req,res)=>{
+
+    try {
+       const user=req.user;
+
+       res.send(user);
+
+    res.send(user);
+    } catch (error) {
+
+        res.status(400).send("Error" + error.message);
+        
+    }
+
+
+}
+
+module.exports={registerUser,userLogin, userProfile};
